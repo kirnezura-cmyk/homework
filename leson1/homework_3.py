@@ -7,6 +7,38 @@ LOCAL_DATABASE = dict()
 # Методы должны быть понятны для пользователя
 # Код должен быть поддерживаемый
 
+# def add_student(name:str, age:int, height:int, weight:int) -> dict[Any, Any] | None:
+#     """
+#     :return:
+#     """
+#     print("=========\nadd student\n=========")
+#
+#     name   = input("enter student name: ")
+#     age    = int(input("enter student age: "))
+#     height = int(input("enter student height: "))
+#     weight = int(input("enter student weight: "))
+#
+#     student = {
+#         "name": name,
+#         "age": age,
+#         "height": height,
+#         "weight": weight
+#     }
+#
+#     LOCAL_DATABASE.update({name: student})
+#
+# def init_local_database_test(count: int=3) -> None:
+#     add_student(name="Alex", age=19, height=168, weight=71)
+#     add_student(name="Sasha", age=19, height=168, weight=71)
+#     add_student(name="Pasha", age=19, height=168, weight=71)
+#
+    # val = 0
+    # while val < count:
+    #     add_student()
+    #     val += 1
+    #
+
+
 def init_local_database() -> None:
     """
     Description: Наполнить базу данный информацией о трех студентах
@@ -76,3 +108,7 @@ if __name__ == '__main__':
     # student = search_by_id(student_id=search_student)
     student = search_student_by_name(student_name=search_student)
     logger.info(f"Студент найден: {student}")
+
+    # Test example
+    # init_local_database_test()
+    # logger.info(f"{LOCAL_DATABASE}")
