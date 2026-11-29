@@ -1,99 +1,78 @@
+from typing import Any
 from loguru import logger
 
 LOCAL_DATABASE = dict()
 
-#создание студентов
+# Код должен быть читабельный
+# Методы должны быть понятны для пользователя
+# Код должен быть поддерживаемый
 
-def local_database():
-    print("========="
-          "enter first student"
-          "=========")
+def init_local_database() -> None:
+    """
+    Description: Наполнить базу данный информацией о трех студентах
+    :return: None
+    """
 
-    name = input( "enter student name: ")
-    age = int(input("enter student age: "))
-    height = int(input("enter student height: "))
-    weight = int(input("enter student weight: "))
-
-
-    student = {
-        "name": name,
-        "age": age,
-        "height": height,
-        "weight": weight
+    student_1 = {
+        "name": "Alex",
+        "age": 19,
+        "height": 170,
+        "weight": 68
     }
 
-    LOCAL_DATABASE.update({name: student})
-
-
-
-
-
-    print("========="
-          "enter second student"
-          "=========")
-    name = input("enter student name: ")
-    age = int(input("enter student age: "))
-    height = int(input("enter student height: "))
-    weight = int(input("enter student weight: "))
-
-    student = {
-        "name": name,
-        "age": age,
-        "height": height,
-        "weight": weight
+    student_2 = {
+        "name": "Sasha",
+        "age": 18,
+        "height": 168,
+        "weight": 71
     }
 
-
-
-    LOCAL_DATABASE.update({name: student})
-
-
-
-
-    print("========="
-          "enter third student"
-          "=========")
-    name = input("enter student name: ")
-    age = int(input("enter student age: "))
-    height = int(input("enter student height: "))
-    weight = int(input("enter student weight: "))
-
-    student = {
-        "name": name,
-        "age": age,
-        "height": height,
-        "weight": weight
+    student_3 = {
+        "name": "Pasha",
+        "age": 18,
+        "height": 178,
+        "weight": 75
     }
 
+    list_of_student = [
+        ("id1",student_1),
+        ("id2",student_2),
+        ("id3",student_3) ]
+
+    for student in list_of_student:
+        LOCAL_DATABASE.update({student[0]:student[1]})
+
+def search_by_id(student_id:str) -> dict[Any, Any] | None:
+    """
+    Description: Search student by student id
+    student_id: ID str
+    :return: Dict with student data
+    """
+    logger.info("=========\nsearch student\n=========")
+
+    if student_id not in LOCAL_DATABASE:
+        logger.error("такого ученика нет")
+        return None
+    else:
+        return LOCAL_DATABASE[student_id]
+
+def search_student_by_name(student_name:str) -> dict[Any, Any] | None:
+    """
+    Description: Search student by student name
+    student_name: name
+    :return: Dict with student data
+    """
+    for id, data in LOCAL_DATABASE.items():
+        if data.get("name") == student_name:
+            return data
+    return None
 
 
-    LOCAL_DATABASE.update({name: student})
+if __name__ == '__main__':
+    init_local_database()
+    logger.info(f"{LOCAL_DATABASE}")
+    search_student = "Alex"
 
-#проверка
-
-local_database()
-if len(LOCAL_DATABASE) == 3:
-    print("все ученек добавлены")
-else:
-     print("неверное количество учеников")
-
-# поиск студента
-
-def search ():
-  print ("========="
-         "search student"
-         "=========")
-
-searchstudent = input("enter student name: ")
-if searchstudent in LOCAL_DATABASE:
- logger.info(f"Студент найден: {LOCAL_DATABASE[searchstudent]}")
-else:
-    print("такого ученика нет")
-
-
-
-
-
-
-
-
+    # student = search_by_id(student_id=search_student)
+    student = search_student_by_name(student_name=search_student)
+    logger.info(f"Студент найден: {student}")
