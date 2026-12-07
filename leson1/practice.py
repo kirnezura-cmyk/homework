@@ -13,7 +13,7 @@ if __name__ == '__main__':
 
     lange=len(example_list)
 
-    for h in range(len(example_list)):
+    for h in range(0,len(example_list)):
 
         for a in range(0, lange - 1 - h):
 
@@ -47,7 +47,58 @@ if __name__ == '__main__':
 
  2. Step 2
   l = [4,6,10,2,1,7,9,5]
+  length = len (l) - 8 elements
   
+  if l [1] > l[2] - ?
+     False
+3. step3
+    l = [4,6,10,2,1,7,9,5]
+    if l [2] > l[3]
+        True
+    temp = l[3]
+    l[2] = l[3]
+    l[3] = temp 
+    
+    l[4,6,2,10,1,7,9,5]
+    
+4.step 4
+    l[4,6,2,10,1,7,9,5]
+    
+    if l [3] > l[4] - ?
+    True 
+    temp = l[4]
+    l[3] = l[4]
+    l[3] = temp 
+l[4,6,2,1,10,7,9,5]
+
+5.step 5
+    l = [4,6,2,1,10,7,9,5]
+    if l [4] > l[5] - ?
+    True
+    temp = l[5]
+    l[4] = l[5]
+    l[4] = temp 
+l[4,6,2,1,7,10,9,5]
+6.step 6
+    l = [4,6,2,1,7,10,9,5]
+    if l [5] > l[6] - ? 
+    True 
+    temp = l[6]
+    l[5] = l[6]
+    l[5] = temp 
+[4,6,2,1,7,9,10,5]
+7.step 7
+    l = [4,6,2,1,7,9,10,5]
+    if l [6] > l[7] - ? 
+    True
+    temp = l[7]
+    l[6] = l[7]
+    l[6] = temp
+l = [4,6,2,1,7,9,5,10]
+
+8.step 8
+
+
 
 """
 ########################################################################################################################
