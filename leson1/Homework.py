@@ -13,30 +13,36 @@
 # 6. Завершение: Когда в неотсортированной части остается всего один элемент (64), алгоритм останавливается — этот элемент автоматически оказывается самым большим и стоит на нужном месте.
 #a!=b
 
+def selection_sort(numbers:list) ->list:
+    """
+    SORTING numbers
+    :param numbers: unsorted list of numbers
+    :return: sorted list of numbers
+    """
+    for i in range(len(numbers)):
+        min_index = i
+
+        #двигаем границу проверяем минимум
+
+        for j in range(i + 1, len(numbers)):
+            if numbers[j] < numbers[min_index]:
+                min_index = j
+
+        if i != min_index:
+            numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
+    return numbers
+
 if __name__ == "__main__":
+
 
 # список
 
-    numbers = [64, 25, 12, 22, 11,]
+    numbers = [64, 25, 12, 22, 11,45,6567,432,45,245,658,235,7,235,98]
+    sorted_numbers = selection_sort(numbers)
+    print(sorted_numbers)
 
-#задаем начаьную позицылю мингимума
-
-for i in range(len(numbers)):
-    min_index = i
-
-#двигаем границу проверяем минимум
-
-    for j in range(i + 1, len(numbers)):
-        if numbers[j] < numbers[min_index]:
-            min_index = j
-
-#меняем местами
-
-    numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
-
-print(numbers)
-
-
+# удаление повторяющехся чисел
+# усложнёное удалить ВСЕ ПОВТОРЫ!!!
 
 
 
