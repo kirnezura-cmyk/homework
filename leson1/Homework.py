@@ -34,27 +34,24 @@ if __name__ == "__main__":
 
 
     def remove_duplicates(numbers: list) -> list:
-        counts = {}
-        for number in numbers:
-            counts[number] = counts.get(number, 0) + 1
+        if not numbers:
+            return []
 
-        result = []
-
-        for number in numbers:
-            if counts[number] == 1:
+        result = [numbers[0]]
+        for number in numbers[1:]:
+            if number != result[-1]:
                 result.append(number)
         return result
 
 
     # список
 
-    numbers = [64, 25, 12, 22, 11,45,6567,432,45,245,658,235,7,235,98]
+    numbers = [64, 25, 12, 22,11,11, 11,45,6567,432,45,245,658,235,7,235,98]
     sorted_numbers = selection_sort(numbers)
     print(remove_duplicates(numbers))
 
 # удаление повторяющехся чисел
 # усложнёное удалить ВСЕ ПОВТОРЫ!!!
-
 
 
 
