@@ -34,8 +34,6 @@ if __name__ == "__main__":
 
 
     def remove_duplicates(numbers: list) -> list:
-        if not numbers:
-            return []
 
         result = [numbers[0]]
         for number in numbers[1:]:
