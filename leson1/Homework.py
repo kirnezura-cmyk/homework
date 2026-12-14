@@ -14,27 +14,31 @@
 #a!=b
 
 from loguru import logger
+import pytest
 
-def remove_duplicates(func):
+def wrapper_remove_duplicates(func):
     """
-    Description:
+    Description: WRAPPER
     :param func:
     :return:
     """
     # 1. Method Wrapper
     logger.info(f"Wrapper init...")
     # 2. New method
-    def inside_job(num):
+    def inside_job(given_list):
         # 3.1 Call original method -> selection_sort
-        sorted_list = func(num)
+        sorted_list = func(given_list)
 
         # 3.2 Now  call -> remove_duplicates
-        result = remove_duplicates(sorted_list)
-        return result
+        if len(sorted_list) >0:
+            result = remove_duplicates(sorted_list)
+            logger.info(f"Result is {result}")
+            return result
+        return list
     return inside_job
 
 
-@remove_duplicates
+@wrapper_remove_duplicates
 def selection_sort(given_list: list) -> list:
     """
     SORTING numbers
@@ -42,40 +46,91 @@ def selection_sort(given_list: list) -> list:
     :return: sorted list of numbers
     """
     numbers = given_list.copy()
-    for i in range(len(numbers)):
+    numbers_only = [x for x in numbers if isinstance(x, int) or isinstance(x, float)]
+
+    for i in range(len(numbers_only)):
         min_index = i
         # двигаем границу проверяем минимум
 
-        for j in range(i + 1, len(numbers)):
-            if numbers[j] < numbers[min_index]:
+        for j in range(i + 1, len(numbers_only)):
+            if numbers_only[j] < numbers_only[min_index]:
                 min_index = j
 
         if i != min_index:
-            numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
-    return numbers
+            numbers_only[i], numbers_only[min_index] = numbers_only[min_index], numbers_only[i]
+    return numbers_only
 
 
-# def remove_duplicates(unsort_list: list) -> list:
-#     """
-#     REMOVE DUPLICATES
-#     :param unsort_list: list of numbers sorted
-#     :return: list without duplicated numbers
-#     """
-#     result = [unsort_list[0]]
-#     for number in unsort_list[1:]:
-#         if number != result[-1]:
-#             result.append(number)
-#     return result
+def remove_duplicates(unsort_list: list) -> list:
+    """
+    REMOVE DUPLICATES
+    :param unsort_list: list of numbers sorted
+    :return: list without duplicated numbers
+    """
+
+    result = [unsort_list[0]]
+    for number in unsort_list[1:]:
+        if number != result[-1]:
+            result.append(number)
+    return result
+
+
+def test_func_1():
+    """
+    Test scenario: Check sorted list simple
+    :return:
+    """
+    unsorted_list = [3,2,1]
+    sorted_numbers = selection_sort(unsorted_list)
+    assert sorted_numbers == [1,2,3]
+
+def test_func_2():
+    """
+    Test scenario: Check sorted list simple
+    :return:
+    """
+    unsorted_list = []
+    sorted_numbers = selection_sort(unsorted_list)
+    assert sorted_numbers == list
+
+
+def test_func_3():
+    """
+    Test scenario: Check sorted list simple
+    :return:
+    """
+    unsorted_list = [1,2,"a"]
+    sorted_numbers = selection_sort(unsorted_list)
+    assert sorted_numbers == [1,2]
+
+def test_func_4():
+    """
+    Test scenario: Check sorted list simple
+    :return:
+    """
+    unsorted_list = [11111,222222,-1, 0]
+    sorted_numbers = selection_sort(unsorted_list)
+    assert sorted_numbers == [-1, 0, 11111, 222222]
+
+def test_func_5():
+    """
+    Test scenario: Check sorted list simple
+    :return:
+    """
+    unsorted_list = [1.1, 2.22222, 0.001]
+    sorted_numbers = selection_sort(unsorted_list)
+    assert sorted_numbers == [0.001, 1.1, 2.22222]
 
 
 if __name__ == "__main__":
 
     try:
-        unsorted_list = [64, 25, 12, 22, 11, 11, 11, 45, 6567, 432, 45, 245, 658, 235, 7, 235, 98]
-        sorted_numbers = selection_sort(given_list=unsorted_list)
-        logger.info(sorted_numbers)
+        unsorted_list = [0.1, 64, 25, 12, 22, 11, 11, 11, 45, 6567, 432, 45, 245, 658, 235, 7, 235, 98]
+        sorted_numbers = selection_sort(unsorted_list)
     except IndexError:
         logger.error("May be your list is empty!")
+    except TypeError:
+        logger.error("Some params may be not int")
     except Exception as e:
         logger.error(f"Something else went wrong \n {e}")
 
