@@ -12,44 +12,69 @@
 # 5. Продолжаем до конца: На следующем шаге находим 22 и меняем с 25 -> [11, 12, 22, 25, 64].
 # 6. Завершение: Когда в неотсортированной части остается всего один элемент (64), алгоритм останавливается — этот элемент автоматически оказывается самым большим и стоит на нужном месте.
 #a!=b
-if __name__ == "__main__":
-    def selection_sort(numbers:list) ->list:
-        """
-        SORTING numbers
-        :param numbers: unsorted list of numbers
-        :return: sorted list of numbers
-        """
-        for i in range(len(numbers)):
-            min_index = i
 
-            #двигаем границу проверяем минимум
+from loguru import logger
 
-            for j in range(i + 1, len(numbers)):
-                if numbers[j] < numbers[min_index]:
-                    min_index = j
+def remove_duplicates(func):
+    """
+    Description:
+    :param func:
+    :return:
+    """
+    # 1. Method Wrapper
+    logger.info(f"Wrapper init...")
+    # 2. New method
+    def inside_job(num):
+        # 3.1 Call original method -> selection_sort
+        numbers = func(num)
 
-            if i != min_index:
-                numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
-        return numbers
-
-
-    def remove_duplicates(numbers: list) -> list:
-
-        result = [numbers[0]]
-        for number in numbers[1:]:
-            if number != result[-1]:
-                result.append(number)
+        # 3.2 Now  call -> remove_duplicates
+        result = remove_duplicates(numbers)
         return result
+    return inside_job
 
 
-    # список
+@remove_duplicates
+def selection_sort(given_list: list) -> list:
+    """
+    SORTING numbers
+    :param numbers: unsorted list of numbers
+    :return: sorted list of numbers
+    """
+    numbers = given_list.copy()
+    for i in range(len(numbers)):
+        min_index = i
+        # двигаем границу проверяем минимум
+
+        for j in range(i + 1, len(numbers)):
+            if numbers[j] < numbers[min_index]:
+                min_index = j
+
+        if i != min_index:
+            numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
+    return numbers
+
+
+
+
+def remove_duplicates(numbers: list) -> list:
+    """
+    REMOVE DUPLICATES
+    :param numbers: list of numbers sorted
+    :return: list without duplicated numbers
+    """
+    result = [numbers[0]]
+    for number in numbers[1:]:
+        if number != result[-1]:
+            result.append(number)
+    return result
+
+
+if __name__ == "__main__":
 
     numbers = [64, 25, 12, 22,11,11, 11,45,6567,432,45,245,658,235,7,235,98]
     sorted_numbers = selection_sort(numbers)
-    print(remove_duplicates(numbers))
-
-# удаление повторяющехся чисел
-# усложнёное удалить ВСЕ ПОВТОРЫ!!!
+    logger.info(sorted_numbers)
 
 
 
