@@ -26,10 +26,10 @@ def remove_duplicates(func):
     # 2. New method
     def inside_job(num):
         # 3.1 Call original method -> selection_sort
-        numbers = func(num)
+        sorted_list = func(num)
 
         # 3.2 Now  call -> remove_duplicates
-        result = remove_duplicates(numbers)
+        result = remove_duplicates(sorted_list)
         return result
     return inside_job
 
@@ -38,7 +38,7 @@ def remove_duplicates(func):
 def selection_sort(given_list: list) -> list:
     """
     SORTING numbers
-    :param numbers: unsorted list of numbers
+    :param given_list:
     :return: sorted list of numbers
     """
     numbers = given_list.copy()
@@ -55,28 +55,27 @@ def selection_sort(given_list: list) -> list:
     return numbers
 
 
-
-
-def remove_duplicates(numbers: list) -> list:
-    """
-    REMOVE DUPLICATES
-    :param numbers: list of numbers sorted
-    :return: list without duplicated numbers
-    """
-    result = [numbers[0]]
-    for number in numbers[1:]:
-        if number != result[-1]:
-            result.append(number)
-    return result
+# def remove_duplicates(unsort_list: list) -> list:
+#     """
+#     REMOVE DUPLICATES
+#     :param unsort_list: list of numbers sorted
+#     :return: list without duplicated numbers
+#     """
+#     result = [unsort_list[0]]
+#     for number in unsort_list[1:]:
+#         if number != result[-1]:
+#             result.append(number)
+#     return result
 
 
 if __name__ == "__main__":
 
-    numbers = [64, 25, 12, 22,11,11, 11,45,6567,432,45,245,658,235,7,235,98]
-    sorted_numbers = selection_sort(numbers)
-    logger.info(sorted_numbers)
-
-
-
-
+    try:
+        unsorted_list = [64, 25, 12, 22, 11, 11, 11, 45, 6567, 432, 45, 245, 658, 235, 7, 235, 98]
+        sorted_numbers = selection_sort(given_list=unsorted_list)
+        logger.info(sorted_numbers)
+    except IndexError:
+        logger.error("May be your list is empty!")
+    except Exception as e:
+        logger.error(f"Something else went wrong \n {e}")
 
