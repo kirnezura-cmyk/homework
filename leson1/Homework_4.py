@@ -1,7 +1,6 @@
 from loguru import logger
-import pytest
+#import pytest
 
-# Homework Quick Sort
 
 # Как работает алгоритм (пошагово)
 # Представьте, что у вас есть список чисел: [8, 3, 1, 7, 0, 10, 2].
@@ -17,6 +16,27 @@ import pytest
 #
 
 if __name__ == '__main__':
-    numbers = [8, 3, 1, 7, 0, 10, 2]
+    def sort(numbers):
+        if len(numbers) <= 1:
+            return numbers
+
+        num = numbers[4]
+        big = []
+        small = []
+        for i in numbers[1:]:
+            if i > num:
+                big.append(i)
+            else:
+                small.append(i)
+
+        return sort(small) + [num] + sort(big)
+
+
+    if __name__ == '__main__':
+        numbers = [8, 3, 1, 7, 0, 10, 2]
+        print(sort(numbers))  # [0, 1, 2, 3, 7, 8, 10]
+
+
+
 
     pass
