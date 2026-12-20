@@ -3,11 +3,11 @@ from cars import Car
 from toyota_car import ToyotaCar
 
 
-# def fibonacci(n: int):
-#     if n <= 1:
-#         return n
-#     else:
-#         return fibonacci(n - 1) + fibonacci(n - 2)
+def fibonacci(n: int):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
 
 
 if __name__ == "__main__":
