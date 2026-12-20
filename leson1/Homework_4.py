@@ -15,28 +15,29 @@ from loguru import logger
 # 5. Сборка. Отсортированные левая часть, опорный элемент и правая часть склеиваются обратно в один список: [0, 1, 2, 3] + [7] + [8, 10] = [0, 1, 2, 3, 7, 8, 10].
 #
 
+def sort(list_to_sort: list):
+    """
+
+    :param list_to_sort:
+    :return:
+    """
+
+    if len(list_to_sort) <= 1:
+        return list_to_sort
+
+    num = list_to_sort[4]
+    big = []
+    small = []
+
+    for i in list_to_sort[1:]:
+        if i > num:
+            big.append(i)
+        else:
+            small.append(i)
+
+    return sort(small) + [num] + sort(big)
+
 if __name__ == '__main__':
-    def sort(numbers):
-        if len(numbers) <= 1:
-            return numbers
 
-        num = numbers[4]
-        big = []
-        small = []
-        for i in numbers[1:]:
-            if i > num:
-                big.append(i)
-            else:
-                small.append(i)
-
-        return sort(small) + [num] + sort(big)
-
-
-    if __name__ == '__main__':
-        numbers = [8, 3, 1, 7, 0, 10, 2]
-        print(sort(numbers))  # [0, 1, 2, 3, 7, 8, 10]
-
-
-
-
-    pass
+    numbers = [8, 3, 1, 7, 0, 10, 2]
+    print(sort(numbers))  # [0, 1, 2, 3, 7, 8, 10]

@@ -5,7 +5,8 @@ from loguru import logger
 
 class HttpBinParser:
 
-    def __init__(self, base_url: str = "https://httpbin.org"):
+    def __init__(self,
+                 base_url: str = "https://httpbin.org"):
         self.base_url = base_url.rstrip("/")
     
     def get_json(self, endpoint: str) -> dict | None:
@@ -36,7 +37,7 @@ class HttpBinParser:
 
 # --- Example Usage ---
 if __name__ == "__main__":
-    parser = HttpBinParser()
+    parser = HttpBinParser(base_url="https://httpbin.org")
     
     # 1. Fetch sample JSON data from /json
     sample_data = parser.get_json("/json")
