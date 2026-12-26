@@ -1,5 +1,5 @@
 from loguru import logger
-#import pytest
+import pytest
 
 
 # Как работает алгоритм (пошагово)
@@ -15,28 +15,64 @@ from loguru import logger
 # 5. Сборка. Отсортированные левая часть, опорный элемент и правая часть склеиваются обратно в один список: [0, 1, 2, 3] + [7] + [8, 10] = [0, 1, 2, 3, 7, 8, 10].
 #
 
-if __name__ == '__main__':
-    def sort(numbers):
-        if len(numbers) <= 1:
-            return numbers
-
-        num = numbers[4]
-        big = []
-        small = []
-        for i in numbers[1:]:
-            if i > num:
-                big.append(i)
-            else:
-                small.append(i)
-
-        return sort(small) + [num] + sort(big)
 
 
-    if __name__ == '__main__':
-        numbers = [8, 3, 1, 7, 0, 10, 2]
-        print(sort(numbers))  # [0, 1, 2, 3, 7, 8, 10]
+def remove_dups(arr):
+    result = []
+    for x in arr:
+        if x not in result:
+            result.append(x)
+    return result
 
 
+def quick_sort(arr):
+    nums = []
+    for x in arr:
+        if type(x) in (int, float):
+            nums.append(x)
+
+    if len(nums) <= 1:
+        return nums
+
+    pivot = nums[0]
+
+    smaller = []
+    equal = []
+    bigger = []
+    for x in nums:
+        if x < pivot:
+            smaller.append(x)
+        elif x > pivot:
+            bigger.append(x)
+        else:
+            equal.append(x)
+
+    sorted_left = quick_sort(smaller)
+    sorted_right = quick_sort(bigger)
+
+    combined = sorted_left + equal + sorted_right
+    return remove_dups(combined)
 
 
-    pass
+def test_one():
+    result = quick_sort([8, 3, 1, 7, 0, 10, 2])
+    print("test_one:", result)
+    assert result == [0, 1, 2, 3, 7, 8, 10]
+
+
+def test_two():
+    result = quick_sort([])
+    print("test_two:", result)
+    assert result == []
+
+
+def test_three():
+    result = quick_sort([5, 5, "a", 2, 1])
+    print("test_three:", result)
+    assert result == [1, 2, 5]
+
+
+if __name__ == "__main__":
+    ans = quick_sort([8, 3, 1, 7, 0, 10, 2, 7])
+    logger.info(ans)
+    print("Ответ:", ans)
