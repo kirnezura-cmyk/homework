@@ -1,50 +1,29 @@
-import json
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 from loguru import logger
+import requests
+import json
 
-class HttpBinParser:
+class JsonFetcher:
+    def __init__(self, user_agent="Python-JsonFetcher/1.0"):
+        # Set the User-Agent header for all requests made by this instance
+        self.headers = {
+            "User-Agent": user_agent,
+            "Accept": "application/json"
+        }
+        self.header_response = None
 
-    def __init__(self, base_url: str = "https://httpbin.org"):
-        self.base_url = base_url.rstrip("/")
-    
-    def get_json(self, endpoint: str) -> dict | None:
-        """Fetches JSON from a specific httpbin.org endpoint."""
-        url = f"{self.base_url}/{endpoint.lstrip('/')}"
-        
-        # Adding a User-Agent header is good practice for web requests
-        req = Request(url, headers={"User-Agent": "Python-JsonFetcher/1.0"})
-        
-        try:
-          with urlopen(req) as response:
-            raw_data = response.read().decode("utf-8")
-            return json.loads(raw_data)
-        
-        except HTTPError as e:
-          if e.code == 429:
-            retry_after = e.headers.get("Retry-After", "a few")
-            logger.info(f"Rate limit exceeded. Try again in {retry_after} seconds.")
-          else:
-            logger.info(f"HTTP Error: {e.code} - {e.reason}")
-        except URLError as e:
-          logger.info(f"URL Error: {e.reason}")
-        except json.JSONDecodeError:
-          logger.info("The endpoint did not return valid JSON.")
-        
-        return None
-
+    def fetch(self, url):
+        response = requests.get(url, headers=self.headers, timeout=10)
+        response.raise_for_status()  # Raises an error for 4xx/5xx responses
+        self.header_response = response.headers
+        return self.header_response
 
 # --- Example Usage ---
 if __name__ == "__main__":
-    parser = HttpBinParser()
-    
-    # 1. Fetch sample JSON data from /json
-    sample_data = parser.get_json("/json")
-    if sample_data:
-        title = sample_data.get("slideshow", {}).get("title")
-        logger.info("Slideshow Title:", title)
-    
-    # 2. Fetch request headers from /headers
-    headers_data = parser.get_json("/headers")
-    if headers_data:
-        logger.info("Detected User-Agent:", headers_data.get("headers", {}).get("User-Agent"))
+
+    fetcher = JsonFetcher()
+    data = fetcher.fetch("https://httpbin.org")
+    print(fetcher.header_response)
+
+    fetcher2 = JsonFetcher()
+    data = fetcher2.fetch("https://www.w3schools.com/")
+    print(fetcher2.header_response)
